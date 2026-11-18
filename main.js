@@ -38,5 +38,15 @@ function calculaTempo(tempoObjetivo) {
         + segundos + " segundos ");
 }
 
+function atualizaCronometro(){
+    for (let i=0; i < contadores.length; i++){
+        contadores[i].textContent = calculaTempo(tempos[i]);
+    }
+}
 
-contadores[0].textContent = calculaTempo(tempoObjetivo1);
+function comecaCronometro(){
+    atualizaCronometro();
+    setInterval(atualizaCronometro, 1000);
+}
+
+comecaCronometro();
